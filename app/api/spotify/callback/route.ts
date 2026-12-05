@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { escapeHtml } from "@/app/lib/html";
 import { cookies } from "next/headers";
 
 const SPOTIFY_CLIENT_ID = process.env.SPOTIFY_CLIENT_ID;
@@ -17,11 +18,11 @@ export async function GET(request: Request) {
       `<html>
         <body style="font-family: system-ui; padding: 40px; max-width: 600px; margin: 0 auto;">
           <h1 style="color: #dc2626;">Authorization Failed</h1>
-          <p>Spotify returned an error: <strong>${error}</strong></p>
+          <p>Spotify returned an error: <strong>${escapeHtml(error)}</strong></p>
           <a href="/">← Go back home</a>
         </body>
       </html>`,
-      { headers: { "Content-Type": "text/html" } }
+      { headers: { "Content-Type": "text/html; charset=utf-8" } }
     );
   }
 
@@ -34,7 +35,7 @@ export async function GET(request: Request) {
           <a href="/">← Go back home</a>
         </body>
       </html>`,
-      { headers: { "Content-Type": "text/html" } }
+      { headers: { "Content-Type": "text/html; charset=utf-8" } }
     );
   }
 
@@ -47,7 +48,7 @@ export async function GET(request: Request) {
           <a href="/">← Go back home</a>
         </body>
       </html>`,
-      { headers: { "Content-Type": "text/html" } }
+      { headers: { "Content-Type": "text/html; charset=utf-8" } }
     );
   }
 
@@ -101,16 +102,16 @@ export async function GET(request: Request) {
           <div style="background: #f3f4f6; padding: 20px; border-radius: 8px; margin: 20px 0;">
             <p style="margin: 0 0 10px 0; font-weight: bold;">Add this line to your .env file:</p>
             <code style="background: #1f2937; color: #1DB954; padding: 10px 15px; border-radius: 4px; display: block; word-break: break-all;">
-              SPOTIFY_REFRESH_TOKEN=${tokenData.refresh_token || "No refresh token returned — try reconnecting"}
+              SPOTIFY_REFRESH_TOKEN=${escapeHtml(tokenData.refresh_token || "No refresh token returned — try reconnecting")}
             </code>
           </div>
 
           <details style="margin-top: 30px;">
             <summary style="cursor: pointer; font-weight: bold;">Technical Details</summary>
             <div style="background: #f9fafb; padding: 20px; border-radius: 8px; margin-top: 10px;">
-              <p><strong>Access Token:</strong> <code style="font-size: 12px; word-break: break-all;">${tokenData.access_token}</code></p>
-              <p><strong>Expires In:</strong> ${tokenData.expires_in} seconds</p>
-              <p><strong>Token Type:</strong> ${tokenData.token_type}</p>
+              <p><strong>Access Token:</strong> <code style="font-size: 12px; word-break: break-all;">${escapeHtml(tokenData.access_token)}</code></p>
+              <p><strong>Expires In:</strong> ${escapeHtml(tokenData.expires_in)} seconds</p>
+              <p><strong>Token Type:</strong> ${escapeHtml(tokenData.token_type)}</p>
             </div>
           </details>
 
@@ -123,7 +124,7 @@ export async function GET(request: Request) {
           </a>
         </body>
       </html>`,
-      { headers: { "Content-Type": "text/html" } }
+      { headers: { "Content-Type": "text/html; charset=utf-8" } }
     );
   } catch (err) {
     console.error("Spotify callback error:", err);
@@ -131,11 +132,11 @@ export async function GET(request: Request) {
       `<html>
         <body style="font-family: system-ui; padding: 40px; max-width: 600px; margin: 0 auto;">
           <h1 style="color: #dc2626;">Token Exchange Failed</h1>
-          <p>Error: ${err instanceof Error ? err.message : "Unknown error"}</p>
+          <p>Error: ${escapeHtml(err instanceof Error ? err.message : "Unknown error")}</p>
           <a href="/">← Go back home</a>
         </body>
       </html>`,
-      { headers: { "Content-Type": "text/html" } }
+      { headers: { "Content-Type": "text/html; charset=utf-8" } }
     );
   }
 }
