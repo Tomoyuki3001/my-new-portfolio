@@ -1,88 +1,73 @@
 ---
 import { Image } from "astro:assets";
 import me from "../assets/me.jpg";
+import { email, github, linkedin } from "../links";
 
-const path = [
+// Icon paths for LinkedIn and GitHub are from Simple Icons (CC0).
+const links = [
   {
-    title: "Software Engineer, BizReach",
-    detail: "2026 to now. Platform engineering and AI applications.",
+    label: "LinkedIn",
+    href: linkedin,
+    path: "M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12M7.12 20.45H3.56V9h3.56zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z",
   },
   {
-    title: "Software Developer, CONNECT",
-    detail: "2024 to 2025. A healthcare application.",
+    label: "GitHub",
+    href: github,
+    path: "M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3",
   },
   {
-    title: "Study and work in Vancouver",
-    detail: "2021 to 2024. Cornerstone Community College and a couple of jobs.",
-  },
-  {
-    title: "Sales and Marketing, DUNLOP",
-    detail: "2018 to 2021. Selling sports gear to clients.",
+    label: "Email",
+    href: `mailto:${email}`,
+    path: "M2 4h20v16H2zm2 3.2V18h16V7.2l-8 5.6zM5.4 6l6.6 4.6L18.6 6z",
   },
 ];
 ---
 
 <div
-  class="grid items-center gap-11 pt-11 pb-14 md:grid-cols-[minmax(0,1fr)_minmax(0,400px)] md:gap-14 md:py-20 lg:gap-18"
+  class="grid items-center gap-7.5 pt-9 pb-11 md:grid-cols-[260px_minmax(0,1fr)] md:gap-12 md:pt-19 md:pb-16 lg:gap-15"
 >
-  <div>
+  <div class="w-55 md:w-65">
     <Image
       src={me}
       alt="Tomo smiling beside an office window"
-      width={600}
-      widths={[200, 400, 600]}
-      sizes="200px"
+      width={900}
+      widths={[260, 440, 520, 900]}
+      sizes="(min-width: 768px) 260px, 220px"
       loading="eager"
       fetchpriority="high"
-      class="mb-7 size-28 rounded-xl object-cover object-[62%_35%]"
+      class="aspect-square w-full rounded-2xl object-cover object-[62%_35%]"
     />
-    <h1 class="text-[clamp(2.6rem,5vw,3.9rem)] leading-[1.02] tracking-[-0.035em]">
-      Hi, I’m Tomo.
-    </h1>
-    <p class="mt-4.5 max-w-[25em] text-xl leading-normal">
-      I’m a software engineer at BizReach. I came to code from sales, by way of
-      Vancouver.
-    </p>
-    <div class="mt-7.5 flex flex-wrap gap-3 font-medium">
-      <a
-        href="#work"
-        class="rounded-lg border border-ink bg-ink px-5 py-2.5 text-white hover:brightness-125"
-      >
-        See my work
-      </a>
-      <a
-        href="#contact"
-        class="rounded-lg border border-body/45 px-5 py-2.5 text-ink hover:border-ink"
-      >
-        Say hello
-      </a>
-    </div>
-  </div>
-
-  <aside
-    aria-labelledby="path-heading"
-    class="rounded-xl border border-line bg-panel p-7"
-  >
-    <h2 id="path-heading" class="text-lg">How I got here</h2>
-    <ol class="mt-5">
+    <ul class="mt-3 flex justify-center gap-6">
       {
-        path.map(({ title, detail }) => (
-          <li class="group relative pb-5.5 pl-6.5 last:pb-0">
-            <span
-              aria-hidden="true"
-              class="absolute top-3 -bottom-2 left-[5px] w-px bg-body/35 group-last:hidden"
-            />
-            <span
-              aria-hidden="true"
-              class="absolute top-[0.42em] left-0 size-[11px] rounded-full border-2 border-[#8b909b] bg-panel group-first:border-accent group-first:bg-accent"
-            />
-            <strong class="block leading-snug font-semibold text-ink">
-              {title}
-            </strong>
-            <span class="block text-base leading-snug">{detail}</span>
+        links.map(({ label, href, path }) => (
+          <li>
+            <a
+              href={href}
+              aria-label={label}
+              class="grid size-11 place-items-center text-ink hover:text-accent"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="size-6 fill-current"
+                aria-hidden="true"
+              >
+                <path d={path} />
+              </svg>
+            </a>
           </li>
         ))
       }
-    </ol>
-  </aside>
+    </ul>
+  </div>
+  <div>
+    <h1 class="text-[clamp(3rem,8vw,5.75rem)] leading-none tracking-[-0.04em]">
+      Hi, I’m Tomo.
+    </h1>
+    <p class="mt-4.5 text-[1.35rem] leading-snug font-semibold text-accent">
+      Software engineer at BizReach
+    </p>
+    <p class="mt-3 text-xl leading-normal">
+      I came to code from sales, by way of Vancouver.
+    </p>
+  </div>
 </div>

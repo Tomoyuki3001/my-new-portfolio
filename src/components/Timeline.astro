@@ -1,0 +1,116 @@
+---
+import bizreach from "../assets/logos/bizreach.png";
+import connect from "../assets/logos/connect.png";
+import cornerstone from "../assets/logos/cornerstone.png";
+import dunlop from "../assets/logos/dunlop.svg";
+
+// Square logos are shown as tiles, wide ones at the height given here.
+const path = [
+  {
+    when: "Mar 2026 to now",
+    name: "BizReach",
+    role: "Software Engineer, Tokyo",
+    detail: "Platform engineering and AI applications.",
+    logo: bizreach,
+    size: "h-6",
+  },
+  {
+    when: "Sep 2024 to Dec 2025",
+    name: "CONNECT",
+    role: "Software Developer, Tokyo",
+    detail: "A healthcare application.",
+    logo: connect,
+    size: "h-12",
+  },
+  {
+    when: "2021 to 2024",
+    name: "Study and work in Canada",
+    role: "Cornerstone Community College, Vancouver",
+    detail: "I also did three frontend internships and worked in legal support.",
+    logo: cornerstone,
+    size: "size-13 rounded-[9px]",
+    jobs: [
+      {
+        when: "Jul 2023 to Aug 2024",
+        name: "Charest Legal Solutions",
+        role: "Paralegal Support, Vancouver",
+      },
+      {
+        when: "Mar to May 2024",
+        name: "Onyx Creative Media",
+        role: "Frontend Developer Intern, Calgary (remote)",
+      },
+      {
+        when: "Nov 2023 to Feb 2024",
+        name: "GAO RFID",
+        role: "Frontend Developer Intern, Toronto (remote)",
+      },
+      {
+        when: "Feb to Jul 2023",
+        name: "Tellext",
+        role: "Frontend Developer Intern, Vancouver",
+      },
+    ],
+  },
+  {
+    when: "Apr 2018 to Jun 2021",
+    name: "DUNLOP",
+    role: "Sales and Marketing Representative, Tokyo",
+    detail: "Selling sports gear to clients.",
+    logo: dunlop,
+    size: "h-7.5",
+  },
+];
+---
+
+<section class="border-t border-line py-14 md:py-16">
+  <h2 class="text-[1.75rem]">How I got here</h2>
+  <ol class="mt-9">
+    {
+      path.map(({ when, name, role, detail, logo, size, jobs }) => (
+        <li class="group relative grid grid-cols-[14px_minmax(0,1fr)] gap-x-4.5 gap-y-2 pb-11 last:pb-0 md:grid-cols-[190px_14px_minmax(0,1fr)] md:gap-x-6.5">
+          <span
+            aria-hidden="true"
+            class="absolute top-4 -bottom-3 left-[6.5px] w-px bg-body/30 group-last:hidden md:top-8 md:-bottom-6 md:left-[222.5px]"
+          />
+          <p class="col-start-2 row-start-1 md:col-start-1 md:pt-3 md:text-right">
+            {when}
+          </p>
+          <span
+            aria-hidden="true"
+            class="relative col-start-1 row-start-1 mt-[7px] size-3.5 rounded-full border-2 border-accent bg-page group-first:bg-accent md:col-start-2 md:mt-[19px]"
+          />
+          <div class="col-start-2 md:col-start-3 md:row-start-1">
+            <div class="flex h-13 items-center">
+              <img
+                src={logo.src}
+                alt=""
+                width={logo.width}
+                height={logo.height}
+                class:list={["w-auto", size]}
+              />
+            </div>
+            <h3 class="mt-3 text-xl leading-snug font-semibold text-ink">
+              {name}
+            </h3>
+            <p>{role}</p>
+            <p>{detail}</p>
+            {jobs && (
+              <ul class="mt-5 max-w-[620px] border-t border-line">
+                {jobs.map((job) => (
+                  <li class="flex flex-wrap justify-between gap-x-6 border-b border-line py-3">
+                    <div>
+                      <h4 class="font-semibold text-ink">{job.name}</h4>
+                      <p>{job.role}</p>
+                    </div>
+                    <p>{job.when}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

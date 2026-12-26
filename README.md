@@ -15,7 +15,9 @@ A single static page built with [Astro](https://astro.build), TypeScript and Tai
 ## Where things are
 
 - `src/pages/index.astro`: the page, made of the sections in `src/components/`
-- `src/styles/global.css`: colours, fonts and shared styles
+- `src/styles/global.css`: colors, fonts and shared styles
+- `src/links.ts`: email, LinkedIn and GitHub addresses
+- `src/assets/logos/`: company logos from their official sites, which belong to those companies
 - `src/assets/`: photos, resized and converted at build time
 - `vercel.json`: redirects from the old `/about` and `/contact` pages
 
