@@ -1,0 +1,88 @@
+---
+import { Image } from "astro:assets";
+import me from "../assets/me.jpg";
+
+const path = [
+  {
+    title: "Software Engineer, BizReach",
+    detail: "2026 to now. Platform engineering and AI applications.",
+  },
+  {
+    title: "Software Developer, CONNECT",
+    detail: "2024 to 2025. A healthcare application.",
+  },
+  {
+    title: "Study and work in Vancouver",
+    detail: "2021 to 2024. Cornerstone Community College and a couple of jobs.",
+  },
+  {
+    title: "Sales and Marketing, DUNLOP",
+    detail: "2018 to 2021. Selling sports gear to clients.",
+  },
+];
+---
+
+<div
+  class="grid items-center gap-11 pt-11 pb-14 md:grid-cols-[minmax(0,1fr)_minmax(0,400px)] md:gap-14 md:py-20 lg:gap-18"
+>
+  <div>
+    <Image
+      src={me}
+      alt="Tomo smiling beside an office window"
+      width={600}
+      widths={[200, 400, 600]}
+      sizes="200px"
+      loading="eager"
+      fetchpriority="high"
+      class="mb-7 size-28 rounded-xl object-cover object-[62%_35%]"
+    />
+    <h1 class="text-[clamp(2.6rem,5vw,3.9rem)] leading-[1.02] tracking-[-0.035em]">
+      Hi, I’m Tomo.
+    </h1>
+    <p class="mt-4.5 max-w-[25em] text-xl leading-normal">
+      I’m a software engineer at BizReach. I came to code from sales, by way of
+      Vancouver.
+    </p>
+    <div class="mt-7.5 flex flex-wrap gap-3 font-medium">
+      <a
+        href="#work"
+        class="rounded-lg border border-ink bg-ink px-5 py-2.5 text-white hover:brightness-125"
+      >
+        See my work
+      </a>
+      <a
+        href="#contact"
+        class="rounded-lg border border-body/45 px-5 py-2.5 text-ink hover:border-ink"
+      >
+        Say hello
+      </a>
+    </div>
+  </div>
+
+  <aside
+    aria-labelledby="path-heading"
+    class="rounded-xl border border-line bg-panel p-7"
+  >
+    <h2 id="path-heading" class="text-lg">How I got here</h2>
+    <ol class="mt-5">
+      {
+        path.map(({ title, detail }) => (
+          <li class="group relative pb-5.5 pl-6.5 last:pb-0">
+            <span
+              aria-hidden="true"
+              class="absolute top-3 -bottom-2 left-[5px] w-px bg-body/35 group-last:hidden"
+            />
+            <span
+              aria-hidden="true"
+              class="absolute top-[0.42em] left-0 size-[11px] rounded-full border-2 border-[#8b909b] bg-panel group-first:border-accent group-first:bg-accent"
+            />
+            <strong class="block leading-snug font-semibold text-ink">
+              {title}
+            </strong>
+            <span class="block text-base leading-snug">{detail}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </aside>
+</div>

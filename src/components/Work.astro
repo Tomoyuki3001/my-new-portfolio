@@ -1,0 +1,77 @@
+---
+interface Project {
+  name: string;
+  why: string;
+  what: string;
+  builtWith: string;
+  site?: string;
+  code: string;
+}
+
+const projects: Project[] = [
+  {
+    name: "Workout Tracker",
+    why: "I didn’t want to carry a pen and notebook around the gym.",
+    what: "So I made a simple log for weights and cardio, with no ads, tutorial videos or preset menus.",
+    builtWith: "React, Express, Node.js and MongoDB.",
+    code: "https://github.com/Tomoyuki3001/workout-record",
+  },
+  {
+    name: "Vancouver Tennis Guide",
+    why: "I wanted to share what I’d learned about playing in the city.",
+    what: "Courts, gear and ways to meet other players, from my own experience.",
+    builtWith: "React, React Router, Tailwind CSS and EmailJS.",
+    site: "https://vancouver-tennis.vercel.app",
+    code: "https://github.com/Tomoyuki3001/van-tennis",
+  },
+  {
+    name: "Health Management Dashboard",
+    why: "I wanted to learn how a full app and its database fit together.",
+    what: "Patients book appointments, doctors get notified, and an admin manages both.",
+    builtWith: "React, Express, Node.js and MongoDB.",
+    code: "https://github.com/Tomoyuki3001/mern-health",
+  },
+  {
+    name: "Scheduler App",
+    why: "Tennis Bear, an event booking site, gave me the idea.",
+    what: "Create an event and let people book a place. I’m still adding to it.",
+    builtWith: "Next.js, TypeScript, Express and MongoDB.",
+    code: "https://github.com/Tomoyuki3001/my-scheduler-app",
+  },
+];
+---
+
+<section
+  id="work"
+  class="grid gap-9 border-t border-line py-14 md:grid-cols-[220px_minmax(0,1fr)] md:gap-12 md:py-19 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-16"
+>
+  <div>
+    <h2 class="text-[1.75rem]">Things I’ve built</h2>
+    <p class="mt-2.5">And why I built them.</p>
+  </div>
+  <ul class="divide-y divide-line">
+    {
+      projects.map(({ name, why, what, builtWith, site, code }) => (
+        <li class="py-9 first:pt-0 last:pb-0">
+          <h3 class="font-semibold text-accent">{name}</h3>
+          <p class="mt-1.5 max-w-[24em] font-display text-[clamp(1.4rem,2.3vw,1.7rem)] leading-[1.28] font-medium tracking-[-0.02em] text-balance text-ink">
+            {why}
+          </p>
+          <p class="mt-3 max-w-[38em]">
+            {what} {builtWith}
+          </p>
+          <p class="mt-3 flex flex-wrap gap-x-6 gap-y-1.5">
+            {site && (
+              <a href={site} class="text-link" aria-label={`Visit the ${name} site`}>
+                Visit the site
+              </a>
+            )}
+            <a href={code} class="text-link" aria-label={`View the code for ${name}`}>
+              View the code
+            </a>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
