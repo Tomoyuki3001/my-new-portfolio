@@ -4,11 +4,22 @@ interface Project {
   why: string;
   what: string;
   builtWith: string;
+  article?: string;
   site?: string;
   code: string;
 }
 
 const projects: Project[] = [
+  {
+    name: "AI Coding Experiment",
+    why: "I wanted to see what changes when AI gets clear requirements, or a person checking its work.",
+    what: "Claude built the same tennis recruiting app three ways. With a requirements document, it met all nine of the rules I checked. With one sentence, it met one.",
+    builtWith: "Next.js, TypeScript and Supabase.",
+    article:
+      "https://medium.com/@tmyk3001/i-had-ai-build-the-same-app-three-ways-the-requirements-doc-mattered-more-than-my-approvals-4e321012f1f8",
+    site: "https://court-bridge-demo.vercel.app/en",
+    code: "https://github.com/Tomoyuki3001/ai-coding-experiments",
+  },
   {
     name: "Workout Tracker",
     why: "I didn’t want to carry a pen and notebook around the gym.",
@@ -51,7 +62,7 @@ const projects: Project[] = [
   </div>
   <ul class="divide-y divide-line">
     {
-      projects.map(({ name, why, what, builtWith, site, code }) => (
+      projects.map(({ name, why, what, builtWith, article, site, code }) => (
         <li class="py-9 first:pt-0 last:pb-0">
           <h3 class="font-semibold text-accent">{name}</h3>
           <p class="mt-1.5 max-w-[24em] font-display text-[clamp(1.4rem,2.3vw,1.7rem)] leading-[1.28] font-medium tracking-[-0.02em] text-balance text-ink">
@@ -61,6 +72,11 @@ const projects: Project[] = [
             {what} {builtWith}
           </p>
           <p class="mt-3 flex flex-wrap gap-x-6 gap-y-1.5">
+            {article && (
+              <a href={article} class="text-link" aria-label={`Read the article about ${name}`}>
+                Read the article
+              </a>
+            )}
             {site && (
               <a href={site} class="text-link" aria-label={`Visit the ${name} site`}>
                 Visit the site
