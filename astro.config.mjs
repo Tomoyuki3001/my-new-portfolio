@@ -2,6 +2,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
+  site: "https://tomoyuki-fujii.vercel.app",
   vite: {
     plugins: [tailwindcss()],
   },
