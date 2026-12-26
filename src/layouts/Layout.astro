@@ -1,0 +1,29 @@
+---
+import { Font, getImage } from "astro:assets";
+import profile from "../assets/profile.png";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const icon = await getImage({ src: profile, width: 96, format: "png" });
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href={icon.src} />
+    <Font cssVariable="--font-radio-canada" preload />
+    <Font cssVariable="--font-radio-canada-big" preload />
+  </head>
+  <body class="antialiased">
+    <slot />
+  </body>
+</html>

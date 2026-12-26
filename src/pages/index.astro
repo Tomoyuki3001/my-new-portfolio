@@ -1,0 +1,21 @@
+---
+import Contact from "../components/Contact.astro";
+import Hero from "../components/Hero.astro";
+import Life from "../components/Life.astro";
+import Navigation from "../components/Navigation.astro";
+import Work from "../components/Work.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Tomo Fujii, software engineer"
+  description="Tomo Fujii is a software engineer at BizReach who came to code from sales, by way of Vancouver."
+>
+  <Navigation />
+  <main class="wrap" id="top">
+    <Hero />
+    <Work />
+    <Life />
+    <Contact />
+  </main>
+</Layout>

@@ -13,9 +13,12 @@
 # testing
 /coverage
 
-# next.js
+# astro
+/dist/
+/.astro/
+
+# left over from the old Next.js build
 /.next/
-/out/
 
 # production
 /build
