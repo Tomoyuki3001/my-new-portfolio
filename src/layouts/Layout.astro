@@ -1,6 +1,5 @@
 ---
-import { Font, getImage } from "astro:assets";
-import profile from "../assets/profile.png";
+import { Font } from "astro:assets";
 import "../styles/global.css";
 
 interface Props {
@@ -9,7 +8,6 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const icon = await getImage({ src: profile, width: 96, format: "png" });
 ---
 
 <!doctype html>
@@ -19,7 +17,9 @@ const icon = await getImage({ src: profile, width: 96, format: "png" });
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/png" href={icon.src} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <Font cssVariable="--font-radio-canada" preload />
     <Font cssVariable="--font-radio-canada-big" preload />
   </head>
