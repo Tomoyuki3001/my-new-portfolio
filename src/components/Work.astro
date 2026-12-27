@@ -3,6 +3,8 @@ import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import courtBridge from "../assets/work/court-bridge.png";
 import tennisGuide from "../assets/work/vancouver-tennis-guide.jpg";
+import workout2024 from "../assets/work/workout-2024.png";
+import workout2026 from "../assets/work/workout-2026.png";
 
 interface Project {
   name: string;
@@ -11,9 +13,8 @@ interface Project {
   builtWith: string;
   results?: { score: string; label: string }[];
   screenshot?: { src: ImageMetadata; alt: string };
-  article?: string;
-  site?: string;
-  code: string;
+  versions?: { label: string; src: ImageMetadata; alt: string }[];
+  links: { label: string; href: string }[];
 }
 
 const projects: Project[] = [
@@ -30,17 +31,40 @@ const projects: Project[] = [
       alt: "The home page of Court Bridge, the tennis recruiting app from the experiment",
     },
     builtWith: "Next.js, TypeScript and Supabase",
-    article:
-      "https://medium.com/@tmyk3001/i-had-ai-build-the-same-app-three-ways-the-requirements-doc-mattered-more-than-my-approvals-4e321012f1f8",
-    site: "https://court-bridge-demo.vercel.app/en",
-    code: "https://github.com/Tomoyuki3001/ai-coding-experiments",
+    links: [
+      {
+        label: "Read the article",
+        href: "https://medium.com/@tmyk3001/i-had-ai-build-the-same-app-three-ways-the-requirements-doc-mattered-more-than-my-approvals-4e321012f1f8",
+      },
+      { label: "Visit the site", href: "https://court-bridge-demo.vercel.app/en" },
+      { label: "View the code", href: "https://github.com/Tomoyuki3001/ai-coding-experiments" },
+    ],
   },
   {
     name: "Workout Tracker",
     why: "I didn’t want to carry a pen and notebook around the gym.",
-    what: "So I made a simple log for weights and cardio, with no ads, tutorial videos or preset menus.",
-    builtWith: "React, Express, Node.js and MongoDB",
-    code: "https://github.com/Tomoyuki3001/workout-record",
+    what: "I built the first version by hand in 2024 and used it myself. In 2026, I rebuilt the same idea with Claude. Now it works offline and shows my last weights as I log.",
+    builtWith: "React, TypeScript, Vite and Tailwind CSS",
+    versions: [
+      {
+        label: "2024, by hand",
+        src: workout2024,
+        alt: "The first version: sets listed in a narrow column, with a delete button beside each one",
+      },
+      {
+        label: "2026, with Claude",
+        src: workout2026,
+        alt: "The new version: last time and today side by side, with large buttons for weight and reps",
+      },
+    ],
+    links: [
+      { label: "Try the app", href: "https://workout-log-2.vercel.app/?sample" },
+      {
+        label: "Read how it changed (in Japanese)",
+        href: "https://github.com/Tomoyuki3001/ai-coding-experiments/blob/main/experiments/03-then-and-now/building.md",
+      },
+      { label: "View the code", href: "https://github.com/Tomoyuki3001/workout-log" },
+    ],
   },
   {
     name: "Vancouver Tennis Guide",
@@ -51,15 +75,19 @@ const projects: Project[] = [
       alt: "The top of the Vancouver Tennis Guide, with a photo of public courts under a cloudy sky",
     },
     builtWith: "Astro, TypeScript and Tailwind CSS",
-    site: "https://vancouver-tennis.vercel.app",
-    code: "https://github.com/Tomoyuki3001/van-tennis",
+    links: [
+      { label: "Visit the site", href: "https://vancouver-tennis.vercel.app" },
+      { label: "View the code", href: "https://github.com/Tomoyuki3001/van-tennis" },
+    ],
   },
   {
     name: "Health Management Dashboard",
     why: "I wanted to learn how a full app and its database fit together.",
     what: "Patients book appointments, doctors get notified, and an admin manages both.",
     builtWith: "React, Express, Node.js and MongoDB",
-    code: "https://github.com/Tomoyuki3001/mern-health",
+    links: [
+      { label: "View the code", href: "https://github.com/Tomoyuki3001/mern-health" },
+    ],
   },
 ];
 ---
@@ -74,11 +102,11 @@ const projects: Project[] = [
   </div>
   <ul class="divide-y divide-line">
     {
-      projects.map(({ name, why, what, builtWith, results, screenshot, article, site, code }) => (
+      projects.map(({ name, why, what, builtWith, results, screenshot, versions, links }) => (
         <li
           class:list={[
             "py-9 first:pt-0 last:pb-0",
-            screenshot && !results && "lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-x-10",
+            (versions || (screenshot && !results)) && "lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-x-10",
           ]}
         >
           <div>
@@ -91,7 +119,7 @@ const projects: Project[] = [
             >
               {why}
             </p>
-            <p class="mt-3 max-w-[38em]">{what}</p>
+            <p class="mt-3 max-w-[38em] text-pretty">{what}</p>
             {results && (
               <ul class="mt-6 grid max-w-[34rem] grid-cols-2 gap-x-6">
                 {results.map(({ score, label }, i) => (
@@ -120,21 +148,29 @@ const projects: Project[] = [
             )}
             <p class:list={["text-[0.9375rem]", results ? "mt-5" : "mt-3"]}>Built with {builtWith}</p>
             <p class="mt-1 flex flex-wrap gap-x-6">
-              {article && (
-                <a href={article} class="text-link tap" aria-label={`Read the article about ${name}`}>
-                  Read the article
+              {links.map(({ label, href }) => (
+                <a href={href} class="text-link tap" aria-label={`${label}: ${name}`}>
+                  {label}
                 </a>
-              )}
-              {site && (
-                <a href={site} class="text-link tap" aria-label={`Visit the ${name} site`}>
-                  Visit the site
-                </a>
-              )}
-              <a href={code} class="text-link tap" aria-label={`View the code for ${name}`}>
-                View the code
-              </a>
+              ))}
             </p>
           </div>
+          {versions && (
+            <ul class="mt-5 grid grid-cols-2 gap-3.5 lg:mt-1.5 lg:self-start">
+              {versions.map(({ label, src, alt }) => (
+                <li>
+                  <Image
+                    src={src}
+                    alt={alt}
+                    widths={[160, 320, 480, 780]}
+                    sizes="(min-width: 1024px) 133px, (min-width: 768px) 30vw, 45vw"
+                    class="w-full rounded-lg border border-line"
+                  />
+                  <span class="mt-1.5 block text-sm leading-snug">{label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
           {!results && screenshot && (
             <Image
               src={screenshot.src}
