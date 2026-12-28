@@ -1,4 +1,5 @@
 ---
+import Articles from "../components/Articles.astro";
 import Contact from "../components/Contact.astro";
 import Hero from "../components/Hero.astro";
 import Life from "../components/Life.astro";
@@ -13,11 +14,12 @@ import Layout from "../layouts/Layout.astro";
   description="Tomoyuki Fujii is a Software Engineer at BizReach who started out selling tennis gear in Tokyo and got into code in Vancouver."
 >
   <Navigation />
-  <main class="wrap" id="top">
+  <main class="wrap">
     <Hero />
     <Timeline />
     <Work />
     <Life />
-    <Contact />
+    <Articles />
   </main>
+  <Contact />
 </Layout>

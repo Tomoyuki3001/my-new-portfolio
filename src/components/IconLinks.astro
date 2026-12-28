@@ -1,0 +1,25 @@
+---
+interface Props {
+  links: { label: string; href: string; icon: string }[];
+}
+
+const { links } = Astro.props;
+---
+
+<ul class="-ml-2.5 flex flex-wrap gap-1.5">
+  {
+    links.map(({ label, href, icon }) => (
+      <li>
+        <a
+          href={href}
+          aria-label={label}
+          class="grid size-11 place-items-center text-ink hover:text-accent"
+        >
+          <svg viewBox="0 0 24 24" class="size-[23px] fill-current" aria-hidden="true">
+            <path d={icon} />
+          </svg>
+        </a>
+      </li>
+    ))
+  }
+</ul>

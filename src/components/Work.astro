@@ -1,165 +1,65 @@
 ---
-import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
-import courtBridge from "../assets/work/court-bridge.png";
 import leape from "../assets/work/leape.jpg";
+import tmHealth from "../assets/work/tm-health.png";
 import tennisGuide from "../assets/work/vancouver-tennis-guide.jpg";
-import workout2024 from "../assets/work/workout-2024.png";
-import workout2026 from "../assets/work/workout-2026.png";
+import workout from "../assets/work/workout-2026.png";
 
-interface Project {
-  name: string;
-  why: string;
-  what: string;
-  builtWith: string;
-  results?: { score: string; label: string }[];
-  screenshot?: { src: ImageMetadata; alt: string };
-  versions?: { label: string; src: ImageMetadata; alt: string }[];
-  links: { label: string; href: string }[];
-}
-
-const projects: Project[] = [
-  {
-    name: "AI Coding Experiment",
-    why: "I wanted to see what changes when AI gets clear requirements, or a person checking its work.",
-    what: "Claude built the same tennis recruiting app three ways. Then I checked each one against nine rules.",
-    results: [
-      { score: "9/9", label: "rules met with a requirements document" },
-      { score: "1/9", label: "rule met with just one sentence" },
-    ],
-    screenshot: {
-      src: courtBridge,
-      alt: "The home page of Court Bridge, the tennis recruiting app from the experiment",
-    },
-    builtWith: "Next.js, TypeScript and Supabase",
-    links: [
-      {
-        label: "Read the article",
-        href: "https://medium.com/@tmyk3001/i-had-ai-build-the-same-app-three-ways-the-requirements-doc-mattered-more-than-my-approvals-4e321012f1f8",
-      },
-      { label: "Visit the site", href: "https://court-bridge-demo.vercel.app/en" },
-      { label: "View the code", href: "https://github.com/Tomoyuki3001/ai-coding-experiments" },
-    ],
-  },
+const projects = [
   {
     name: "Leape",
     why: "I wanted more US colleges to discover junior tennis players in Japan.",
-    what: "Players share a profile, and recruiters see when and how they’re allowed to get in touch. It’s a demo with made-up people, in Japanese and English.",
-    screenshot: {
-      src: leape,
-      alt: "The home page of Leape, with buttons to view it as a player or as a recruiter",
-    },
-    builtWith: "React, TypeScript, Vite and Tailwind CSS",
+    src: leape,
+    alt: "The home page of Leape, with buttons to view it as a player or as a recruiter",
+    position: "object-bottom",
     links: [{ label: "Visit the site", href: "https://leape-tennis.vercel.app/?lang=en" }],
   },
   {
     name: "Workout Tracker",
     why: "I didn’t want to carry a pen and notebook around the gym.",
-    what: "I built the first version by hand in 2024 and used it myself. In 2026, I rebuilt the same idea with Claude. Now it works offline and shows my last weights as I log.",
-    builtWith: "React, TypeScript, Vite and Tailwind CSS",
-    versions: [
-      {
-        label: "2024, by hand",
-        src: workout2024,
-        alt: "The first version: sets listed in a narrow column, with a delete button beside each one",
-      },
-      {
-        label: "2026, with Claude",
-        src: workout2026,
-        alt: "The new version: last time and today side by side, with large buttons for weight and reps",
-      },
-    ],
+    src: workout,
+    alt: "Today’s bench press sets beside the weights from last time",
+    position: "object-left-top",
     links: [
       { label: "Try the app", href: "https://workout-log-2.vercel.app/?sample" },
-      {
-        label: "Read how it changed (in Japanese)",
-        href: "https://github.com/Tomoyuki3001/ai-coding-experiments/blob/main/experiments/03-then-and-now/building.md",
-      },
       { label: "View the code", href: "https://github.com/Tomoyuki3001/workout-log" },
+    ],
+  },
+  {
+    name: "TM Health",
+    why: "I wanted to learn how a full app and its database fit together.",
+    src: tmHealth,
+    alt: "A doctor’s day in TM Health, with requests to answer and a list of appointments",
+    position: "object-left-top",
+    links: [
+      { label: "Try the demo", href: "https://tm-health-eosin.vercel.app" },
+      { label: "View the code", href: "https://github.com/Tomoyuki3001/tm-health" },
     ],
   },
   {
     name: "Vancouver Tennis Guide",
     why: "I wanted to share what I’d learned about playing in the city.",
-    what: "Courts, gear and ways to meet other players, from my own experience.",
-    screenshot: {
-      src: tennisGuide,
-      alt: "The top of the Vancouver Tennis Guide, with a photo of public courts under a cloudy sky",
-    },
-    builtWith: "Astro, TypeScript and Tailwind CSS",
+    src: tennisGuide,
+    alt: "The top of the Vancouver Tennis Guide, with a photo of public courts under a cloudy sky",
+    position: "object-[0_30%]",
     links: [
       { label: "Visit the site", href: "https://vancouver-tennis.vercel.app" },
       { label: "View the code", href: "https://github.com/Tomoyuki3001/van-tennis" },
     ],
   },
-  {
-    name: "Health Management Dashboard",
-    why: "I wanted to learn how a full app and its database fit together.",
-    what: "Patients book appointments, doctors get notified, and an admin manages both.",
-    builtWith: "React, Express, Node.js and MongoDB",
-    links: [
-      { label: "View the code", href: "https://github.com/Tomoyuki3001/mern-health" },
-    ],
-  },
 ];
 ---
 
-<section
-  id="work"
-  class="grid gap-9 border-t border-line py-14 md:grid-cols-[220px_minmax(0,1fr)] md:gap-12 md:py-19 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-16"
->
-  <div>
-    <h2 class="text-[1.75rem]">Things I’ve built</h2>
-    <p class="mt-2.5">And why I built them.</p>
-  </div>
-  <ul class="divide-y divide-line">
+<section id="projects" class="section">
+  <h2>Things I’ve built</h2>
+  <ul class="space-y-6 sm:space-y-8">
     {
-      projects.map(({ name, why, what, builtWith, results, screenshot, versions, links }) => (
-        <li
-          class:list={[
-            "py-9 first:pt-0 last:pb-0",
-            (versions || (screenshot && !results)) && "lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-x-10",
-          ]}
-        >
+      projects.map(({ name, why, src, alt, position, links }) => (
+        <li class="grid grid-cols-[minmax(0,1fr)_112px] gap-4 sm:grid-cols-[minmax(0,1fr)_230px] sm:items-center sm:gap-6">
           <div>
-            <h3 class="font-semibold text-accent">{name}</h3>
-            <p
-              class:list={[
-                "mt-1.5 max-w-[24em] font-display leading-[1.28] font-medium tracking-[-0.02em] text-balance text-ink",
-                results ? "text-[clamp(1.6rem,3vw,2.125rem)]" : "text-[clamp(1.4rem,2.3vw,1.7rem)]",
-              ]}
-            >
-              {why}
-            </p>
-            <p class="mt-3 max-w-[38em] text-pretty">{what}</p>
-            {results && (
-              <ul class="mt-6 grid max-w-[34rem] grid-cols-2 gap-x-6">
-                {results.map(({ score, label }, i) => (
-                  <li class:list={["border-t-3 pt-3", i === 0 ? "border-ink" : "border-accent"]}>
-                    <span
-                      class:list={[
-                        "block font-display text-[clamp(4rem,11vw,6.5rem)] leading-none font-semibold tracking-[-0.05em]",
-                        i === 0 ? "text-ink" : "text-accent",
-                      ]}
-                    >
-                      {score}
-                    </span>
-                    <span class="mt-2 block max-w-[13em] leading-snug">{label}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {results && screenshot && (
-              <Image
-                src={screenshot.src}
-                alt={screenshot.alt}
-                widths={[400, 800, 1200, 1680]}
-                sizes="(min-width: 1128px) 736px, (min-width: 768px) 60vw, 100vw"
-                class="mt-7 w-full rounded-xl border border-line"
-              />
-            )}
-            <p class:list={["text-[0.9375rem]", results ? "mt-5" : "mt-3"]}>Built with {builtWith}</p>
-            <p class="mt-1 flex flex-wrap gap-x-6">
+            <h3>{name}</h3>
+            <p class="text-base text-pretty sm:text-[1.0625rem]">{why}</p>
+            <p class="flex flex-wrap gap-x-3 text-base sm:gap-x-6 sm:text-[1.0625rem]">
               {links.map(({ label, href }) => (
                 <a href={href} class="text-link tap" aria-label={`${label}: ${name}`}>
                   {label}
@@ -167,31 +67,13 @@ const projects: Project[] = [
               ))}
             </p>
           </div>
-          {versions && (
-            <ul class="mt-5 grid grid-cols-2 gap-3.5 lg:mt-1.5 lg:self-start">
-              {versions.map(({ label, src, alt }) => (
-                <li>
-                  <Image
-                    src={src}
-                    alt={alt}
-                    widths={[160, 320, 480, 780]}
-                    sizes="(min-width: 1024px) 133px, (min-width: 768px) 30vw, 45vw"
-                    class="w-full rounded-lg border border-line"
-                  />
-                  <span class="mt-1.5 block text-sm leading-snug">{label}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-          {!results && screenshot && (
-            <Image
-              src={screenshot.src}
-              alt={screenshot.alt}
-              widths={[280, 560, 840, 1120]}
-              sizes="(min-width: 1024px) 280px, (min-width: 768px) 60vw, 100vw"
-              class="mt-5 w-full rounded-xl border border-line lg:mt-1.5"
-            />
-          )}
+          <Image
+            src={src}
+            alt={alt}
+            widths={[230, 460, 690]}
+            sizes="230px"
+            class:list={["aspect-square w-full border border-line object-cover sm:aspect-3/2", position]}
+          />
         </li>
       ))
     }

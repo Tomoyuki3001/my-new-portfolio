@@ -17,9 +17,9 @@ export default defineConfig({
     },
     {
       provider: fontProviders.google(),
-      name: "Radio Canada Big",
-      cssVariable: "--font-radio-canada-big",
-      weights: ["400 700"],
+      name: "Playfair Display",
+      cssVariable: "--font-playfair-display",
+      weights: ["400 900"],
       styles: ["normal"],
       subsets: ["latin"],
     },

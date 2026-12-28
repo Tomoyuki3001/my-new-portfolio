@@ -1,59 +1,74 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-page: #f8f8f8;
-  --color-panel: #ffffff;
-  --color-ink: #1b2b4b;
-  --color-body: #474f60;
-  --color-line: #dedfe2;
-  --color-accent: #b5301a;
+  --color-page: #f9f9f9;
+  --color-ink: #1a1a1a;
+  --color-body: #565b60;
+  --color-line: #dfe1e3;
+  --color-accent: #2f5f86;
   --font-sans: var(--font-radio-canada), system-ui, sans-serif;
-  --font-display: var(--font-radio-canada-big), var(--font-radio-canada), system-ui, sans-serif;
+  --font-display: var(--font-playfair-display), Georgia, serif;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-body {
-  background: var(--color-page);
-  color: var(--color-body);
-  font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-}
+  body {
+    background: var(--color-page);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
 
-h1,
-h2 {
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
+  h1,
+  h2 {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
 
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 4px;
-  border-radius: 3px;
+  h2 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.625rem, 1.5rem + 0.6vw, 1.875rem);
+  }
+
+  h3 {
+    color: var(--color-ink);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
 }
 
 @utility wrap {
-  width: min(100% - 3rem, 1080px);
+  width: min(100% - 2.5rem, 760px);
   margin-inline: auto;
 }
 
+@utility section {
+  margin-top: clamp(3.5rem, 2.5rem + 4vw, 5rem);
+  scroll-margin-top: 1.5rem;
+}
+
 @utility text-link {
-  color: var(--color-ink);
+  color: var(--color-accent);
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: var(--color-accent);
-  text-decoration-thickness: 1.5px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.28em;
 
   &:hover {
-    color: var(--color-accent);
+    text-decoration-thickness: 2px;
   }
 }
 

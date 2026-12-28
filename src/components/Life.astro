@@ -10,7 +10,7 @@ const photos = [
     src: eating,
     alt: "Tomo biting into a whole grilled fish at an izakaya",
     caption: "Izakaya night",
-    position: "object-[60%_40%]",
+    position: "object-[62%_40%]",
   },
   {
     src: running,
@@ -22,48 +22,39 @@ const photos = [
     src: hollywood,
     alt: "Tomo pointing up at the Hollywood sign",
     caption: "Hollywood",
-    position: "object-bottom",
+    position: "object-[50%_82%]",
   },
   {
     src: hiroshima,
     alt: "Tomo on the shore in front of a red torii gate",
     caption: "Hiroshima trip",
-    position: "object-center",
+    position: "object-[50%_72%]",
   },
-];
-
-const facts = [
-  "I follow tennis, and went to the Laver Cup in 2023.",
-  "My favorite shows are Selling Sunset and Emily in Paris.",
-  "The Call Her Daddy podcast is my English study material.",
 ];
 ---
 
-<section id="life" class="border-t border-line py-14 md:py-19">
-  <h2 class="text-[1.75rem]">Away from the keyboard</h2>
-  <div class="mt-9 grid grid-cols-2 gap-5 md:grid-cols-4">
+<section id="life" class="section">
+  <h2>Away from the keyboard</h2>
+  <div class="grid grid-cols-2 gap-3 sm:gap-4">
     {
       photos.map(({ src, alt, caption, position }) => (
         <figure>
           <Image
             src={src}
             alt={alt}
-            width={800}
-            widths={[260, 400, 540, 800]}
-            sizes="(min-width: 768px) 260px, 50vw"
-            class:list={[
-              "aspect-3/4 w-full rounded-[10px] object-cover",
-              position,
-            ]}
+            width={1116}
+            widths={[372, 744, 1116]}
+            sizes="(min-width: 808px) 372px, 50vw"
+            class:list={["aspect-square w-full object-cover sm:aspect-4/3", position]}
           />
-          <figcaption class="mt-2.5 leading-snug font-medium text-ink">
-            {caption}
-          </figcaption>
+          <figcaption class="mt-1.5 text-base leading-snug">{caption}</figcaption>
         </figure>
       ))
     }
   </div>
-  <ul class="mt-9 space-y-3">
-    {facts.map((fact) => <li>{fact}</li>)}
-  </ul>
+  <p class="mt-6 text-pretty">
+    I follow tennis, and went to the Laver Cup in 2023. My favorite shows are
+    Selling Sunset and Emily in Paris, and the Call Her Daddy podcast is my
+    English study material.
+  </p>
 </section>
