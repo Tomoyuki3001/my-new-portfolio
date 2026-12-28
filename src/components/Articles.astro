@@ -1,0 +1,42 @@
+---
+import { medium } from "../links";
+
+const articles = [
+  {
+    title: "I Had AI Build the Same App Three Ways. The Requirements Doc Mattered More Than My Approvals.",
+    when: "Dec 2026",
+    href: `${medium}/i-had-ai-build-the-same-app-three-ways-the-requirements-doc-mattered-more-than-my-approvals-4e321012f1f8`,
+  },
+  {
+    title: "From DUNLOP Sales to Software Development",
+    when: "Jan 2026",
+    href: `${medium}/from-the-court-to-the-code-why-i-left-my-favorite-job-and-started-a-different-career-in-tech-43c4c50d09bf`,
+  },
+  {
+    title: "What is learning English for me??",
+    when: "Jun 2022",
+    href: `${medium}/what-is-learning-english-for-me-68b4b5c930ae`,
+  },
+];
+---
+
+<section id="articles" class="section">
+  <h2>Things I’ve written</h2>
+  <ul class="divide-y divide-line border-y border-line">
+    {
+      articles.map(({ title, when, href }) => (
+        <li class="py-4 sm:flex sm:justify-between sm:gap-6">
+          <h3>
+            <a href={href} class="underline-offset-[0.28em] hover:text-accent hover:underline">
+              {title}
+            </a>
+          </h3>
+          <p class="text-base whitespace-nowrap">{when}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="mt-2.5">
+    <a href={medium} class="text-link tap">All my articles on Medium</a>
+  </p>
+</section>

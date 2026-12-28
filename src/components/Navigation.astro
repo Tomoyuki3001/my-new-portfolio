@@ -1,59 +1,21 @@
 ---
 const sections = [
-  { id: "top", label: "Home" },
-  { id: "work", label: "Work" },
+  { id: "path", label: "Path" },
+  { id: "projects", label: "Projects" },
   { id: "life", label: "Life" },
+  { id: "articles", label: "Articles" },
   { id: "contact", label: "Contact" },
 ];
 ---
 
-<header class="sticky top-0 z-10 border-b border-line bg-page">
-  <div class="wrap flex min-h-16 items-center">
-    <nav aria-label="Page" class="flex gap-5 sm:gap-7">
-      {
-        sections.map(({ id, label }) => (
-          <a
-            href={`#${id}`}
-            data-section={id}
-            class="border-b-2 border-transparent py-1.5 font-medium text-ink hover:text-accent aria-[current]:border-accent"
-          >
-            {label}
-          </a>
-        ))
-      }
-    </nav>
-  </div>
-</header>
-
-<script>
-  // Underlines the menu link for the section being read.
-  const links = [...document.querySelectorAll<HTMLElement>("[data-section]")];
-
-  function findCurrentLink(): HTMLElement | undefined {
-    const { scrollHeight } = document.documentElement;
-    const atBottom =
-      window.scrollY > 0 &&
-      window.innerHeight + window.scrollY >= scrollHeight - 2;
-    if (atBottom) return links.at(-1);
-
-    return links.findLast((link) => {
-      const section = document.getElementById(link.dataset.section ?? "");
-      return (
-        section !== null &&
-        section.getBoundingClientRect().top < window.innerHeight * 0.4
-      );
-    });
-  }
-
-  function update() {
-    const current = findCurrentLink();
-    for (const link of links) {
-      if (link === current) link.setAttribute("aria-current", "true");
-      else link.removeAttribute("aria-current");
+<header class="wrap">
+  <nav aria-label="Page" class="flex justify-between py-1.5 sm:justify-start sm:gap-7 sm:py-4">
+    {
+      sections.map(({ id, label }) => (
+        <a href={`#${id}`} class="tap text-ink hover:text-accent">
+          {label}
+        </a>
+      ))
     }
-  }
-
-  window.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
-  update();
-</script>
+  </nav>
+</header>
