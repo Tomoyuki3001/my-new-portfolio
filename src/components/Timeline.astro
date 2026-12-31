@@ -1,7 +1,7 @@
 ---
 import bizreach from "../assets/logos/bizreach.png";
+import canada from "../assets/logos/canada.svg";
 import connect from "../assets/logos/connect.png";
-import cornerstone from "../assets/logos/cornerstone.png";
 import dunlop from "../assets/logos/dunlop.svg";
 
 // Logos are kept about as tall as the company name beside them.
@@ -9,7 +9,8 @@ const path = [
   {
     when: "Mar 2026 – Present",
     name: "BizReach",
-    role: "Software Engineer, Tokyo",
+    role: "Software Engineer",
+    place: "Tokyo",
     detail: "I work on platform engineering and AI applications.",
     logo: bizreach,
     size: "h-[13px]",
@@ -17,50 +18,58 @@ const path = [
   {
     when: "Sep 2024 – Dec 2025",
     name: "CONNECT",
-    role: "Software Developer, Tokyo",
+    role: "Software Developer",
+    place: "Tokyo",
     detail: "I worked on a healthcare application.",
     logo: connect,
     size: "h-[18px]",
   },
   {
     when: "Jun 2021 – Aug 2024",
-    name: "Canada",
-    role: "Study and work, Vancouver",
-    detail: "I came to learn English and programming, and did three frontend internships while I was there.",
-    logo: cornerstone,
+    name: "Three years in Canada",
+    role: "Study and work",
+    place: "Vancouver",
+    detail: "I went to Canada to learn English and programming, and did three frontend internships while I was there.",
+    logo: canada,
     size: "h-[17px]",
     jobs: [
       {
         when: "Jul 2023 – Aug 2024",
         name: "Charest Legal Solutions",
-        role: "Paralegal Support, Vancouver",
+        role: "Paralegal Support",
+        place: "Vancouver",
       },
       {
         when: "Mar – May 2024",
         name: "Onyx Creative Media",
-        role: "Frontend Developer Intern, Calgary (remote)",
+        role: "Frontend Developer Intern",
+        place: "Calgary (remote)",
       },
       {
         when: "Nov 2023 – Feb 2024",
         name: "GAO RFID",
-        role: "Frontend Developer Intern, Toronto (remote)",
+        role: "Frontend Developer Intern",
+        place: "Toronto (remote)",
       },
       {
         when: "Feb – Jul 2023",
         name: "Tellext",
-        role: "Frontend Developer Intern, Vancouver",
+        role: "Frontend Developer Intern",
+        place: "Vancouver",
       },
       {
         when: "Jan 2022 – Dec 2023",
         name: "Cornerstone Community College",
-        role: "Student, Vancouver",
+        role: "Student",
+        place: "Vancouver",
       },
     ],
   },
   {
     when: "Apr 2018 – Jun 2021",
     name: "DUNLOP",
-    role: "Sales and Marketing Representative, Tokyo",
+    role: "Sales and Marketing Representative",
+    place: "Tokyo",
     detail: "I sold tennis gear to clients. I also got to meet professional players and coaches, but I couldn’t speak English, so I couldn’t ask them what I wanted to know. That’s why I went to Canada.",
     logo: dunlop,
     size: "h-[13px]",
@@ -72,7 +81,7 @@ const path = [
   <h2>How I got here</h2>
   <ol class="ml-[5px] border-l border-body/35">
     {
-      path.map(({ when, name, role, detail, logo, size, jobs }) => (
+      path.map(({ when, name, role, place, detail, logo, size, jobs }) => (
         <li class="group relative pb-9 pl-6 last:pb-0 sm:pl-8">
           <span
             aria-hidden="true"
@@ -90,7 +99,7 @@ const path = [
           </h3>
           <div class="sm:flex sm:items-baseline sm:justify-between sm:gap-4">
             <p class="text-ink">{role}</p>
-            <p class="text-base whitespace-nowrap">{when}</p>
+            <p class="text-base whitespace-nowrap">{when}, {place}</p>
           </div>
           <p class="mt-1.5 max-w-xl text-pretty">{detail}</p>
           {jobs && (
@@ -117,7 +126,7 @@ const path = [
                       <h4 class="text-[1.0625rem] font-medium text-ink">{job.name}</h4>
                       <p>{job.role}</p>
                     </div>
-                    <p class="whitespace-nowrap">{job.when}</p>
+                    <p class="whitespace-nowrap">{job.when}, {job.place}</p>
                   </li>
                 ))}
               </ul>
