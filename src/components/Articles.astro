@@ -1,20 +1,27 @@
 ---
+import { Image } from "astro:assets";
+import courtToCode from "../assets/articles/court-to-code.svg";
+import humanInTheLoop from "../assets/articles/human-in-the-loop.svg";
+import sameAppThreeWays from "../assets/articles/same-app-three-ways.svg";
 import { medium } from "../links";
 
 const articles = [
   {
     title: "Am I Still in the Human In The Loop in 2026?",
     when: "Dec 2026",
+    src: humanInTheLoop,
     href: `${medium}/am-i-still-in-the-human-in-the-loop-in-2026-13122583feef`,
   },
   {
     title: "I Had AI Build the Same App Three Ways. The Requirements Doc Mattered More Than My Approvals.",
     when: "Dec 2026",
+    src: sameAppThreeWays,
     href: `${medium}/i-had-ai-build-the-same-app-three-ways-the-requirements-doc-mattered-more-than-my-approvals-4e321012f1f8`,
   },
   {
     title: "From DUNLOP Sales to Software Development",
     when: "Jan 2026",
+    src: courtToCode,
     href: `${medium}/from-the-court-to-the-code-why-i-left-my-favorite-job-and-started-a-different-career-in-tech-43c4c50d09bf`,
   },
 ];
@@ -22,16 +29,20 @@ const articles = [
 
 <section id="articles" class="section">
   <h2>Things I’ve written</h2>
-  <ul class="divide-y divide-line border-y border-line">
+  <ul class="divide-y divide-line border-y border-line md:grid md:grid-cols-3 md:gap-6 md:divide-y-0 md:border-0">
     {
-      articles.map(({ title, when, href }) => (
-        <li class="py-4 sm:flex sm:justify-between sm:gap-6">
-          <h3>
-            <a href={href} class="underline-offset-[0.28em] hover:text-accent hover:underline">
+      articles.map(({ title, when, href, src }) => (
+        <li class="relative py-4 sm:flex sm:justify-between sm:gap-6 md:block md:py-0">
+          <Image src={src} alt="" class="mb-3 hidden w-full border border-line md:block" />
+          <h3 class="md:text-[1.0625rem]">
+            <a
+              href={href}
+              class="underline-offset-[0.28em] after:absolute after:inset-0 hover:text-accent hover:underline"
+            >
               {title}
             </a>
           </h3>
-          <p class="text-base whitespace-nowrap">{when}</p>
+          <p class="text-base whitespace-nowrap md:mt-1">{when}</p>
         </li>
       ))
     }
