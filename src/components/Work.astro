@@ -1,13 +1,35 @@
 ---
+import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import leape from "../assets/work/leape.jpg";
 import prate from "../assets/work/prate.png";
 import workout from "../assets/work/workout-2026.png";
 
-const projects = [
+// Pale tints, so the tags stay quiet next to the text.
+const tagColors = {
+  React: "bg-[#d9eef4] text-[#17505f]",
+  Svelte: "bg-[#f7dfdc] text-[#8a2f22]",
+  "Tailwind CSS": "bg-[#d8f0e9] text-[#1b5747]",
+  TypeScript: "bg-[#dce6f5] text-[#264a7d]",
+};
+
+interface Project {
+  name: string;
+  why: string;
+  what: string;
+  stack: (keyof typeof tagColors)[];
+  src: ImageMetadata;
+  alt: string;
+  position: string;
+  links: { label: string; href: string }[];
+}
+
+const projects: Project[] = [
   {
     name: "Prate",
     why: "I wanted to know what a gym is like inside before I go.",
+    what: "It’s a map of gyms in Tokyo. People who have been to one share how spacious it is, what the lockers and machines are like, and where they went to eat or relax afterward. The demo uses sample data.",
+    stack: ["Svelte", "TypeScript"],
     src: prate,
     alt: "A map of Tokyo in Prate, with gym pins that show how spacious each one is",
     position: "object-center",
@@ -16,6 +38,8 @@ const projects = [
   {
     name: "Leape",
     why: "I wanted more US colleges to discover junior tennis players in Japan.",
+    what: "Players share a profile, and recruiters see when and how they’re allowed to get in touch. It’s a demo with made-up people, in Japanese and English.",
+    stack: ["React", "TypeScript", "Tailwind CSS"],
     src: leape,
     alt: "The home page of Leape, with buttons to view it as a player or as a recruiter",
     position: "object-bottom",
@@ -24,6 +48,8 @@ const projects = [
   {
     name: "Workout Tracker",
     why: "I didn’t want to carry a pen and notebook around the gym.",
+    what: "I built the first version by hand in 2024 and used it myself. In 2026, I rebuilt the same idea with Claude. Now it works offline and shows my last weights as I log.",
+    stack: ["React", "TypeScript", "Tailwind CSS"],
     src: workout,
     alt: "Today’s bench press sets beside the weights from last time",
     position: "object-left-top",
@@ -37,14 +63,34 @@ const projects = [
 
 <section id="projects" class="section">
   <h2>Things I’ve built</h2>
-  <ul class="space-y-6 sm:space-y-8">
+  <ul class="space-y-9 sm:space-y-10">
     {
-      projects.map(({ name, why, src, alt, position, links }) => (
-        <li class="grid grid-cols-[minmax(0,1fr)_112px] gap-4 sm:grid-cols-[minmax(0,1fr)_230px] sm:items-center sm:gap-6">
+      projects.map(({ name, why, what, stack, src, alt, position, links }) => (
+        <li class="grid grid-cols-[minmax(0,1fr)_112px] gap-x-4 sm:grid-cols-[minmax(0,1fr)_230px] sm:grid-rows-[auto_1fr] sm:gap-x-8">
           <div>
             <h3>{name}</h3>
-            <p class="text-base text-pretty sm:text-[1.0625rem]">{why}</p>
-            <p class="flex flex-wrap gap-x-3 text-base sm:gap-x-6 sm:text-[1.0625rem]">
+            <p class="mt-0.5 text-pretty text-ink">{why}</p>
+          </div>
+          <Image
+            src={src}
+            alt={alt}
+            widths={[230, 460, 690]}
+            sizes="230px"
+            class:list={[
+              "aspect-square w-full border border-line object-cover sm:row-span-2 sm:mt-1.5 sm:aspect-3/2",
+              position,
+            ]}
+          />
+          <div class="col-span-2 mt-3 text-base sm:col-span-1 sm:mt-2">
+            <p class="text-pretty">{what}</p>
+            <ul class="mt-3 mb-1 flex flex-wrap gap-2" aria-label="Built with">
+              {stack.map((tech) => (
+                <li class:list={["rounded-md px-2.5 py-1 text-sm leading-tight font-medium", tagColors[tech]]}>
+                  {tech}
+                </li>
+              ))}
+            </ul>
+            <p class="flex flex-wrap gap-x-6 text-[1.0625rem]">
               {links.map(({ label, href }) => (
                 <a href={href} class="text-link tap" aria-label={`${label}: ${name}`}>
                   {label}
@@ -52,13 +98,6 @@ const projects = [
               ))}
             </p>
           </div>
-          <Image
-            src={src}
-            alt={alt}
-            widths={[230, 460, 690]}
-            sizes="230px"
-            class:list={["aspect-square w-full border border-line object-cover sm:aspect-3/2", position]}
-          />
         </li>
       ))
     }
