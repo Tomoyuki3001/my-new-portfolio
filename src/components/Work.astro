@@ -1,11 +1,18 @@
 ---
 import { Image } from "astro:assets";
 import leape from "../assets/work/leape.jpg";
-import tmHealth from "../assets/work/tm-health.png";
-import tennisGuide from "../assets/work/vancouver-tennis-guide.jpg";
+import prate from "../assets/work/prate.png";
 import workout from "../assets/work/workout-2026.png";
 
 const projects = [
+  {
+    name: "Prate",
+    why: "I wanted to know what a gym is like inside before I go.",
+    src: prate,
+    alt: "A map of Tokyo in Prate, with gym pins that show how spacious each one is",
+    position: "object-center",
+    links: [{ label: "Try the demo", href: "https://prate-demo.vercel.app" }],
+  },
   {
     name: "Leape",
     why: "I wanted more US colleges to discover junior tennis players in Japan.",
@@ -23,28 +30,6 @@ const projects = [
     links: [
       { label: "Try the app", href: "https://workout-log-2.vercel.app/?sample" },
       { label: "View the code", href: "https://github.com/Tomoyuki3001/workout-log" },
-    ],
-  },
-  {
-    name: "TM Health",
-    why: "I wanted to learn how a full app and its database fit together.",
-    src: tmHealth,
-    alt: "A doctor’s day in TM Health, with requests to answer and a list of appointments",
-    position: "object-left-top",
-    links: [
-      { label: "Try the demo", href: "https://tm-health-eosin.vercel.app" },
-      { label: "View the code", href: "https://github.com/Tomoyuki3001/tm-health" },
-    ],
-  },
-  {
-    name: "Vancouver Tennis Guide",
-    why: "I wanted to share what I’d learned about playing in the city.",
-    src: tennisGuide,
-    alt: "The top of the Vancouver Tennis Guide, with a photo of public courts under a cloudy sky",
-    position: "object-[0_30%]",
-    links: [
-      { label: "Visit the site", href: "https://vancouver-tennis.vercel.app" },
-      { label: "View the code", href: "https://github.com/Tomoyuki3001/van-tennis" },
     ],
   },
 ];
